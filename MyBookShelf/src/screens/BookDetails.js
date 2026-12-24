@@ -5,10 +5,12 @@ import FavoriteButton from "../components/FavoriteButton";
 import Button from "../components/Button";
 import { ThemeContext } from "../context/ThemeContext";
 import { ReadContext } from "../context/ReadContext";
+import { CategoryContext } from "../context/CategoryContext";
 
 export default function BookDetails({ route, navigation }) {
+  const { books } = useContext(CategoryContext);
   //->find() method check the condition if it return true it provide the spesific item object.
-  const item = BOOKS.find((item) => item.id == route.params.itemId);
+  const item = books.find((item) => item.id == route.params.itemId);
   const { theme } = useContext(ThemeContext);
   const { handelRead } = useContext(ReadContext);
 

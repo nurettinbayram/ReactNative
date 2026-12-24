@@ -5,7 +5,6 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
 import HomeScreen from "../screens/HomeScreen";
 import FavoriteScreen from "../screens/FavoritesScreen";
-import ProfileScreen from "../screens/ProfileScreen";
 
 import Entypo from "@expo/vector-icons/Entypo";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
@@ -13,6 +12,9 @@ import AntDesign from "@expo/vector-icons/AntDesign";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { ThemeContext } from "../context/ThemeContext";
 import ThemeIcon from "../components/ThemeIcon";
+import ReadScreen from "../screens/ReadScreen";
+import AddBookScreen from "../screens/AddBookScreen";
+import { Ionicons } from "@expo/vector-icons";
 
 const Top = createBottomTabNavigator();
 
@@ -81,7 +83,7 @@ export default function TopNavigator() {
       />
       <Top.Screen
         name="Read"
-        component={ProfileScreen}
+        component={ReadScreen}
         options={{
           tabBarIcon: ({ color, size, focused }) => (
             <MaterialCommunityIcons
@@ -94,6 +96,29 @@ export default function TopNavigator() {
               color={color}
             />
           ),
+        }}
+      />
+      <Top.Screen
+        name="AddNewBook"
+        component={AddBookScreen}
+        options={{
+          title: "Add New Book",
+          tabBarLabel: "",
+          tabBarItemStyle: {
+            position: "absolute",
+            bottom: 70,
+            backgroundColor: theme.bgBlur,
+            borderRadius: "50%",
+            width: 50,
+            height: 50,
+            left: "50%",
+            transform: [{ translateY: "50%" }, { translateX: "-50%" }],
+            paddingTop: 4,
+          },
+          tabBarIcon: ({ size, color, focused }) => (
+            <Ionicons size={30} color={color} name="add-circle-outline" />
+          ),
+          headerStyle: {},
         }}
       />
     </Top.Navigator>

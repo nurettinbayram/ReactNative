@@ -24,7 +24,7 @@ export default function BookCard({ itemData }) {
       onPress={navigateBookDetailsHandler}
     >
       <View>
-        <Image style={styles.img} source={BOOKS[0].image} />
+        <Image style={styles.img} source={{ uri: itemData.image }} />
       </View>
       <View style={styles.content}>
         <Text style={[styles.txt, styles.txtTitle]}>{itemData.title}</Text>
