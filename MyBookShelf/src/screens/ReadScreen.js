@@ -1,14 +1,15 @@
 import { Button, StyleSheet, Text, View, FlatList } from "react-native";
 import { useContext } from "react";
 import { ReadContext } from "../context/ReadContext";
-import { BOOKS } from "../constants/data";
 import BookCard from "../components/BookCard";
+import { CategoryContext } from "../context/CategoryContext";
 
 //=>The perpuse of this page has been changing to Read screen.
-export default function ProfileScreen() {
+export default function ReadScreen() {
   const { ids } = useContext(ReadContext);
+  const { books } = useContext(CategoryContext);
 
-  const readBooks = BOOKS.filter((book) => ids.includes(book.id));
+  const readBooks = books.filter((book) => ids.includes(book.id));
 
   function readGridHandler(itemData) {
     return <BookCard itemData={itemData.item} />;

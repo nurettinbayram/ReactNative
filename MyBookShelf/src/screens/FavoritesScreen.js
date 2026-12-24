@@ -2,13 +2,14 @@ import { useContext } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { FavoriteContext } from "../context/FavoriteContext";
 import BookCard from "../components/BookCard";
-import { BOOKS } from "../constants/data";
+import { CategoryContext } from "../context/CategoryContext";
 
 export default function FavoritesScreen() {
   const { ids } = useContext(FavoriteContext);
+  const { books } = useContext(CategoryContext);
 
   //=> Here is important becouse we get favorete book object using id property
-  const favoriteBooks = BOOKS.filter((book) => ids.includes(book.id));
+  const favoriteBooks = books.filter((book) => ids.includes(book.id));
 
   function favoriteGridHandler(itemData) {
     return <BookCard itemData={itemData.item} />;
