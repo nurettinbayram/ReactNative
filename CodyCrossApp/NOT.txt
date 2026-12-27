@@ -1,0 +1,111 @@
+ExpoStarterFramework/
+│
+├── assets/
+│   ├── fonts/
+│   ├── images/
+│   └── icons/
+│
+├── src/
+│   │
+│   ├── components/
+│   │   ├── UI/
+│   │   ├── Layout/
+│   │   └── Common/
+│   │
+│   ├── screens/
+│   │   ├── Home/
+│   │   ├── Profile/
+│   │   └── Settings/
+│   │
+│   ├── navigation/
+│   │
+│   ├── constants/
+│   │
+│   ├── context/
+│   │
+│   ├── store/
+│   │   └── slices/
+│   │
+│   ├── hooks/
+│   │
+│   ├── services/
+│   │   ├── api/
+│   │   └── storage/
+│   │
+│   ├── utils/
+│   │
+│   ├── data/
+│   │
+│   └── styles/
+│
+├── App.tsx
+├── app.json
+├── package.json
+└── tsconfig.json
+
+------------------------------------------------------------------------
+
+$folders = @(
+    "src/components/UI",
+    "src/components/Layout",
+    "src/components/Common",
+
+    "src/screens/Home",
+    "src/screens/Profile",
+    "src/screens/Settings",
+
+    "src/navigation",
+
+    "src/constants",
+
+    "src/context",
+
+    "src/store/slices",
+
+    "src/hooks",
+
+    "src/services/api",
+    "src/services/storage",
+
+    "src/utils",
+
+    "src/data",
+
+    "src/styles",
+
+    "assets/fonts",
+    "assets/images",
+    "assets/icons"
+)
+
+foreach ($folder in $folders) {
+    New-Item -ItemType Directory -Force -Path $folder
+}
+
+---------------------------------------------------------------
+
+React Navigation:
+npm install @react-navigation/native
+npm install @react-navigation/native-stack
+npm install @react-navigation/bottom-tabs
+
+Expo uyumlu native bağımlılıkları:
+npx expo install react-native-screens react-native-safe-area-context
+
+İkonlar:
+npx expo install @expo/vector-icons
+
+State management:
+npm install @reduxjs/toolkit react-redux
+
+HTTP istekleri:
+npm install axios
+
+Lokal veri saklama:
+npx expo install @react-native-async-storage/async-storage
+
+Font yönetimi:
+npx expo install expo-font expo-splash-screen
+
+Form yönetimi için:
+npm install react-hook-form
